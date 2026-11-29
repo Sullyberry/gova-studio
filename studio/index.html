@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOVA Studio: tự phối túi tote từ vải deadstock</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ee;--sf:#fbfbf9;--ink:#1d2230;--mu:#667085;--ln:#d9ddd8;--ac:#2d4a8c;--on:#fff;--ok:#1f7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141b;--sf:#1a1f29;--ink:#eceff5;--mu:#9aa3b5;--ln:#2c3342;--ac:#8fb0ff;--on:#11141b;--ok:#5fd49a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11141b;--sf:#1a1f29;--ink:#eceff5;--mu:#9aa3b5;--ln:#2c3342;--ac:#8fb0ff;--on:#11141b;--ok:#5fd49a;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,40px)}
+.logo{font-size:22px;font-weight:700}.logo span{color:var(--ac)}
+.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.steps li{padding:6px 14px;border:1px solid var(--ln);border-radius:99px;font-size:13px;color:var(--mu);background:var(--sf)}
+.steps li.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.steps li.dn{color:var(--ink)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,36px);padding:8px clamp(16px,4vw,40px) 32px;max-width:1100px;margin:auto}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.stage,.panel{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:22px}
+.stage{text-align:center;align-self:start}
+#bag{width:100%;max-width:360px;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.chips span{font-size:12px;border:1px solid var(--ln);border-radius:6px;padding:3px 9px;color:var(--mu)}
+#idl{margin:12px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--mu);margin:0 0 16px;max-width:60ch}
+.pals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.pals{grid-template-columns:1fr}}
+.pal{all:unset;cursor:pointer;border:1.5px solid var(--ln);border-radius:10px;padding:12px;display:block}
+.pal.on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.pal:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sw{display:flex;margin-bottom:10px}.sw i{width:28px;height:28px;border-radius:50%;margin-right:-7px;border:2px solid var(--sf)}
+.pal b{display:block}.pal small{color:var(--mu)}
+.btn{all:unset;cursor:pointer;background:var(--ac);color:var(--on);padding:10px 20px;border-radius:99px;font-weight:600}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--ln);padding:9px 19px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.lot{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--ln);font-size:14px}
+.lot i{width:24px;height:24px;border-radius:5px;flex:none}
+.lot span{margin-left:auto;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lot small{color:var(--mu)}
+.good{color:var(--ok);font-weight:600;margin:0 0 8px}
+input{font:inherit;padding:11px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);width:100%}
+.pp{border:1px solid var(--ac);border-radius:10px;padding:16px}
+.pp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:12px 0;font-size:14px}
+.pp dt{color:var(--mu)}.pp dd{margin:0;text-align:right}
+.top2{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#qr{background:#fff;padding:6px;border-radius:6px;min-width:60px;min-height:60px}
+.tag{font-size:12px;background:var(--ln);border-radius:5px;padding:2px 7px;color:var(--mu)}
+.note{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 28px;color:var(--mu);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.pal,.btn{transition:box-shadow .15s,transform .15s}.btn:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">GOVA <span>Studio</span></div><ol class="steps" id="steps"></ol></header>
+<main class="wrap">
+<section class="stage"><svg id="bag" viewBox="0 0 320 340" role="img" aria-label="Xem trước túi tote GOVA"></svg>
+<div class="chips"><span>30 × 37 × 18 cm</span><span>Khóa kéo</span><span>2 ngăn phụ</span><span>Vừa laptop 14–15 inch</span></div>
+<p id="idl"></p></section>
+<section class="panel" id="panel"></section>
+</main>
+<p class="note">Bản mô phỏng cho báo cáo dự án GOVA. Kho vải, tên xưởng, số kg và ngày giờ là dữ liệu minh họa; mã QR chỉ chứa văn bản, chưa dẫn tới trang thật.</p>
+<script>
+const L=[
+{id:'L-0412',n:'Hoa nhí kem',b:'#efe3c8',m:'#c4553a',p:'floral',kg:18.5,f:'Xưởng A'},
+{id:'L-0415',n:'Cotton đỏ gạch',b:'#b5532e',m:'#e9c9a8',p:'plain',kg:12.2,f:'Xưởng A'},
+{id:'L-0421',n:'Kẻ sọc xanh rêu',b:'#6b7f5b',m:'#ede8d5',p:'stripe',kg:9.8,f:'Xưởng B'},
+{id:'L-0433',n:'Chấm bi mù tạt',b:'#d9a441',m:'#fff3d0',p:'dot',kg:7.4,f:'Xưởng B'},
+{id:'L-0438',n:'Denim xanh',b:'#4f6d8f',m:'#b7c6d9',p:'plain',kg:15.1,f:'Xưởng C'},
+{id:'L-0442',n:'Hồng phấn',b:'#e7bfc0',m:'#ffffff',p:'dot',kg:6.3,f:'Xưởng C'},
+{id:'L-0450',n:'Be lanh sọc',b:'#cdbda2',m:'#9b8566',p:'stripe',kg:11,f:'Xưởng A'},
+{id:'L-0457',n:'Hoa xanh bạc hà',b:'#a9cdbf',m:'#ffffff',p:'floral',kg:5.6,f:'Xưởng B'},
+{id:'L-0461',n:'Ca-rô nâu cà phê',b:'#6e4b3a',m:'#d9b99b',p:'check',kg:8.9,f:'Xưởng C'},
+{id:'L-0466',n:'Chấm tím oải hương',b:'#a99bc4',m:'#f3eefb',p:'dot',kg:4.8,f:'Xưởng A'}];
+const P={vt:{n:'Vintage hoa nhí',d:'Hoa nhí, gạch, mù tạt',l:[0,1,3,2,6]},dt:{n:'Đất và nâu',d:'Ấm, trung tính',l:[1,6,8,3,2]},ps:{n:'Pastel dịu',d:'Hồng, bạc hà, tím',l:[5,7,9,0,6]},xd:{n:'Xanh denim',d:'Denim, rêu, bạc hà',l:[4,2,7,6,0]}};
+const C=5,R=4,KG=.45,PRICE='170.000 đ';
+const sk=L.map(l=>l.kg);
+let S={t:1,pal:'vt',seed:0,name:'',lay:[],id:'',done:false},reg=new Set(),made=[];
+const $=q=>document.querySelector(q);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gen=(p,seed)=>{const r=rng(seed),ls=P[p].l,o=[];for(let i=0;i<C*R;i++){let k;do{k=ls[Math.floor(r()*ls.length)]}while((i%C&&k==o[i-1])||k==o[i-C]);o.push(k)}return o};
+const sig=(p,l)=>p+l.join('');
+const hs=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619);return(x>>>0).toString(36).toUpperCase().padStart(5,'0').slice(0,5)};
+const curId=()=>'GV-'+S.pal.toUpperCase()+'-'+hs(sig(S.pal,S.lay)+S.name.trim().toLowerCase());
+Object.keys(P).forEach((p,j)=>{for(let i=1;i<=15;i++)reg.add(sig(p,gen(p,i*977+j)))});
+try{made=JSON.parse(localStorage.getItem('gova')||'[]');made.forEach(m=>reg.add(m.s))}catch(e){made=[]}
+function newLayout(){let l;do{S.seed=Math.floor(Math.random()*1e6);l=gen(S.pal,S.seed)}while(reg.has(sig(S.pal,l)));S.lay=l}
+function cell(x,y,w,h,l){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${l.b}"/>`,m=l.m;
+if(l.p=='dot')for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=`<circle cx="${x+w*(i+.5)/3}" cy="${y+h*(j+.5)/3}" r="2.3" fill="${m}"/>`;
+if(l.p=='stripe')for(let i=0;i<4;i++)s+=`<rect x="${x+5+i*10}" y="${y}" width="4" height="${h}" fill="${m}" opacity=".65"/>`;
+if(l.p=='check')s+=`<path d="M${x+14} ${y}v${h}M${x+30} ${y}v${h}M${x} ${y+16}h${w}M${x} ${y+32}h${w}" stroke="${m}" stroke-width="3" opacity=".5"/>`;
+if(l.p=='floral')for(const[a,b]of[[12,13],[31,33]]){for(const[dx,dy]of[[0,-4],[4,0],[0,4],[-4,0]])s+=`<circle cx="${x+a+dx}" cy="${y+b+dy}" r="3.2" fill="${m}"/>`;s+=`<circle cx="${x+a}" cy="${y+b}" r="2" fill="#f2c14e"/>`}
+return s+`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".8" stroke-dasharray="2.5 2"/>`}
+function bag(){let g='';S.lay.forEach((k,i)=>g+=cell(50+i%C*44,104+Math.floor(i/C)*47,44,47,L[k]));
+const n=S.name.trim(),w=n.length*9+22;
+$('#bag').innerHTML=`<ellipse cx="160" cy="320" rx="120" ry="9" fill="rgba(0,0,0,.16)"/><path d="M100 104C100 16 220 16 220 104" fill="none" stroke="#7a5c44" stroke-width="9" stroke-linecap="round"/>${g}<rect x="50" y="104" width="220" height="188" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><rect x="50" y="96" width="220" height="10" fill="#2b2622"/><rect x="152" y="90" width="16" height="24" rx="4" fill="#d6b25e"/>`+(n?`<rect x="${256-w}" y="262" width="${w}" height="26" rx="5" fill="#f4ead6" stroke="#2b2622"/><text x="${256-w/2}" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#2b2622" font-family="Bricolage Grotesque,system-ui,sans-serif">${esc(n)}</text>`:'');
+$('#idl').textContent=(S.done?'Mã thiết kế: ':'Mã tạm: ')+(S.done?S.id:curId())}
+function steps(){$('#steps').innerHTML=['Chọn bảng màu','Xem trước','Thêm tên','Hộ chiếu số'].map((s,i)=>`<li class="${i+1==S.t?'on':i+1<S.t?'dn':''}">${i+1}. ${s}</li>`).join('')}
+const lot=(i,extra)=>`<div class="lot"><i style="background:${L[i].b}"></i><div><b>${L[i].n}</b><br><small>${L[i].id}, ${L[i].f}</small></div><span>${extra}</span></div>`;
+function panel(){const p=$('#panel'),t=S.t;let h='';
+if(t==1)h=`<h2>Chọn bảng màu</h2><p class="sub">Bảng màu chỉ gồm các lô vải deadstock đang còn trong kho, nên túi nào cũng làm được ngay.</p><div class="pals">${Object.entries(P).map(([k,v])=>`<button class="pal ${k==S.pal?'on':''}" data-a="pal" data-k="${k}"><div class="sw">${v.l.map(i=>`<i style="background:${L[i].b}"></i>`).join('')}</div><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div><div class="row"><button class="btn" data-a="go" data-k="2">Xem trước bố cục</button></div>`;
+if(t==2){const c={};S.lay.forEach(k=>c[k]=(c[k]||0)+1);
+h=`<h2>Xem trước bố cục</h2><p class="sub">Mặt trước ghép ${C}×${R} ô vải 7×7,5 cm. Hệ thống không đặt hai ô cùng lô cạnh nhau. Chưa ưng thì bấm Phối lại.</p><p class="good">Đã đối chiếu với ${reg.size} thiết kế: bố cục này chưa ai có.</p>${P[S.pal].l.map(i=>lot(i,(c[i]||0)+' ô, còn '+sk[i].toFixed(1)+' kg')).join('')}<div class="row"><button class="btn g" data-a="go" data-k="1">Quay lại</button><button class="btn g" data-a="shuf">Phối lại</button><button class="btn" data-a="go" data-k="3">Thêm tên</button></div>`}
+if(t==3)h=`<h2>Thêm tên và chốt thiết kế</h2><p class="sub">Tên được may thành miếng patch nhỏ ở góc túi, tối đa 12 ký tự. Có thể để trống.</p><label for="nm" class="sub" style="display:block;margin-bottom:6px">Tên trên túi</label><input id="nm" maxlength="12" placeholder="Ví dụ: Minh Anh" value="${esc(S.name)}" autocomplete="off"><div class="pp" style="margin-top:16px"><dl><dt>Bảng màu</dt><dd>${P[S.pal].n}</dd><dt>Số ô vải</dt><dd>${C*R} ô mặt trước</dd><dt>Công năng</dt><dd>Khóa kéo, 2 ngăn phụ, vừa laptop</dd><dt>Giá</dt><dd><b>${PRICE}</b></dd></dl></div><div class="row"><button class="btn g" data-a="go" data-k="2">Quay lại</button><button class="btn" data-a="fin">Chốt thiết kế và tạo hộ chiếu số</button></div>`;
+if(t==4){const u=[...new Set(S.lay)];
+h=`<h2>Hộ chiếu số của túi</h2><p class="sub">Khách quét mã QR trên túi để xem trang này. <span class="tag">Dữ liệu minh họa</span></p><div class="pp"><div class="top2"><div><b>${S.id}</b><br><small>${S.name?'Túi của '+esc(S.name):'Túi GOVA'}, chốt ngày ${new Date().toLocaleDateString('vi-VN')}</small></div><div id="qr"></div></div><dl><dt>Chất liệu</dt><dd>Vải thô hàn, vải deadstock</dd><dt>Nguồn vải</dt><dd>Xưởng may Bình Dương</dd><dt>Vải tái sử dụng (ước tính)</dt><dd>${KG.toFixed(2)} kg</dd><dt>Kích thước</dt><dd>30 × 37 × 18 cm</dd><dt>Bảo quản</dt><dd>Cập nhật sau khi giặt thử</dd></dl><b>Lô vải trên túi</b>${u.map(i=>lot(i,L[i].f)).join('')}</div><div class="row"><button class="btn g" data-a="copy">Sao chép mã</button><button class="btn" data-a="new">Thiết kế túi mới</button></div>`}
+p.innerHTML=h;
+if(t==4)try{new QRCode($('#qr'),{text:'GOVA|'+S.id+'|'+[...new Set(S.lay)].map(i=>L[i].id).join(','),width:84,height:84})}catch(e){$('#qr').textContent='QR'}}
+function all(){steps();bag();panel()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k;
+if(a=='pal'){S.pal=k;newLayout()}
+else if(a=='go')S.t=+k;
+else if(a=='shuf')newLayout();
+else if(a=='fin'){S.id=curId();const s=sig(S.pal,S.lay);reg.add(s);S.lay.forEach(i=>sk[i]=Math.max(0,sk[i]-KG/(C*R)));made.push({id:S.id,s});try{localStorage.setItem('gova',JSON.stringify(made.slice(-50)))}catch(x){}S.done=true;S.t=4}
+else if(a=='new'){S.t=1;S.name='';S.done=false;newLayout()}
+else if(a=='copy'){try{navigator.clipboard.writeText(S.id);b.textContent='Đã sao chép'}catch(x){b.textContent=S.id}return}
+all()});
+document.addEventListener('input',e=>{if(e.target.id=='nm'){S.name=e.target.value;bag()}});
+newLayout();all();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>
